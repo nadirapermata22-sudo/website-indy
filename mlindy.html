@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaringan Komputer - Belajar dengan Fun!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #7EC8E3;
+            --secondary-blue: #86C6F4;
+            --accent-blue: #5D8AA8;
+            --light-blue: #E6F7FF;
+            --dark-blue: #2E5077;
+            --fun-green: #7AE582;
+            --fun-orange: #FF9B71;
+            --fun-yellow: #FFD166;
+            --fun-pink: #EF9CDA;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Neue', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-blue);
+            color: var(--dark-blue);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Animasi Background */
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-shape {
+            position: absolute;
+            opacity: 0.7;
+        }
+        
+        .shape-1 {
+            width: 80px;
+            height: 80px;
+            background-color: var(--fun-green);
+            border-radius: 50%;
+            top: 10%;
+            left: 5%;
+            animation: float 25s infinite ease-in-out;
+        }
+        
+        .shape-2 {
+            width: 120px;
+            height: 120px;
+            background-color: var(--fun-pink);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            top: 70%;
+            right: 10%;
+            animation: float 30s infinite ease-in-out reverse;
+        }
+        
+        .shape-3 {
+            width: 100px;
+            height: 100px;
+            background-color: var(--fun-yellow);
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+            top: 30%;
+            right: 5%;
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        .shape-4 {
+            width: 60px;
+            height: 60px;
+            background-color: var(--fun-orange);
+            border-radius: 20px;
+            bottom: 20%;
+            left: 15%;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+        
+        /* Animasi karakter komputer */
+        .computer-characters {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+        
+        .computer-character {
+            width: 70px;
+            height: 70px;
+            position: relative;
+            animation: bounce 3s infinite ease-in-out;
+        }
+        
+        .computer-screen {
+            width: 100%;
+            height: 60%;
+            background-color: #87CEEB;
+            border-radius: 10px 10px 0 0;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid var(--dark-blue);
+        }
+        
+        .screen-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            padding: 5px;
+        }
+        
+        .computer-base {
+            width: 120%;
+            height: 40%;
+            background-color: var(--accent-blue);
+            border-radius: 0 0 10px 10px;
+            margin-left: -10%;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%235D8AA8' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0 var(--accent-blue);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .header-icon {
+            font-size: 2.5rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 18px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border-bottom: 4px solid transparent;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tab:hover {
+            background-color: var(--light-blue);
+        }
+        
+        .tab.active {
+            border-bottom: 4px solid var(--fun-green);
+            color: var(--dark-blue);
+            background-color: var(--light-blue);
+        }
+        
+        .tab-icon {
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .content-section {
+            display: none;
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+            transform: translateY(0);
+            opacity: 1;
+            animation: sectionAppear 0.7s ease forwards;
+        }
+        
+        @keyframes sectionAppear {
+            0% { transform: translateY(20px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        
+        h2 {
+            color: var(--dark-blue);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary-blue);
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 15px;
+            color: var(--fun-orange);
+        }
+        
+        h3 {
+            color: var(--accent-blue);
+            margin: 25px 0 15px;
+            padding-left: 10px;
+            border-left: 4px solid var(--fun-yellow);
+        }
+        
+        .materi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+        
+        .materi-card {
+            background: linear-gradient(145deg, #f8fbff, #eef6ff);
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 6px solid var(--fun-green);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .materi-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--fun-green), var(--primary-blue));
+        }
+        
+        .materi-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .materi-card i {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: wiggle 5s infinite;
+        }
+        
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+        
+        .question {
+            background-color: #f8fbff;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 2px solid #e6f0ff;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .question:hover {
+            border-color: var(--primary-blue);
+            box-shadow: 0 5px 15px rgba(126, 200, 227, 0.1);
+        }
+        
+        .question-number {
+            display: inline-block;
+            background-color: var(--fun-orange);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .question p {
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            display: inline;
+        }
+        
+        .options label {
+            display: block;
+            padding: 15px;
+            margin-bottom: 10px;
+            background-color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid #e0e0e0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .options label::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(126, 200, 227, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .options label:hover::before {
+            left: 100%;
+        }
+        
+        .options label:hover {
+            background-color: var(--light-blue);
+            border-color: var(--primary-blue);
+            transform: translateX(5px);
+        }
+        
+        .options input[type="radio"] {
+            margin-right: 15px;
+            transform: scale(1.2);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(126, 200, 227, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+        
+        .btn:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(20, 20);
+                opacity: 0;
+            }
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(126, 200, 227, 0.6);
+        }
+        
+        .result {
+            margin-top: 25px;
+            padding: 25px;
+            border-radius: 15px;
+            display: none;
+            animation: popIn 0.5s ease;
+        }
+        
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .success {
+            background-color: #e7f7ef;
+            color: #2d8f5e;
+            border-left: 6px solid var(--fun-green);
+        }
+        
+        .error {
+            background-color: #fdeaea;
+            color: #d9534f;
+            border-left: 6px solid var(--fun-orange);
+        }
+        
+        .task-item {
+            background: linear-gradient(145deg, #f8fbff, #eef6ff);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 6px solid var(--fun-yellow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .task-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .task-item h4 {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: var(--accent-blue);
+        }
+        
+        .task-item h4 i {
+            margin-right: 15px;
+            color: var(--fun-yellow);
+        }
+        
+        .task-number {
+            display: inline-block;
+            background-color: var(--fun-yellow);
+            color: var(--dark-blue);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .topology-options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .topology-option {
+            background-color: white;
+            border: 3px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 20px;
+            width: 200px;
+            text-align: center;
+            cursor: move;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .topology-option:hover {
+            border-color: var(--primary-blue);
+            transform: scale(1.05) rotate(3deg);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .topology-option i {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .drop-zones {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .drop-zone {
+            width: 220px;
+            height: 180px;
+            border: 3px dashed #aaa;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 15px;
+            transition: all 0.3s ease;
+            background-color: #f8fbff;
+        }
+        
+        .drop-zone.hover {
+            border-color: var(--primary-blue);
+            background-color: var(--light-blue);
+            transform: scale(1.05);
+        }
+        
+        .drop-zone.correct {
+            border-color: var(--fun-green);
+            background-color: #e7f7ef;
+            animation: correctPulse 0.5s;
+        }
+        
+        @keyframes correctPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .drop-zone.incorrect {
+            border-color: var(--fun-orange);
+            background-color: #fdeaea;
+            animation: shake 0.5s;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .game-feedback {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            display: none;
+            animation: popIn 0.5s ease;
+        }
+        
+        .score-display {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark-blue);
+            margin-top: 25px;
+            padding: 15px 30px;
+            background-color: white;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--fun-green), var(--primary-blue));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+            color: var(--accent-blue);
+            font-size: 1rem;
+            border-top: 2px solid var(--primary-blue);
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .footer-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .footer-icons i {
+            color: var(--primary-blue);
+            transition: all 0.3s ease;
+        }
+        
+        .footer-icons i:hover {
+            color: var(--fun-green);
+            transform: translateY(-5px);
+        }
+        
+        @media (max-width: 768px) {
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .materi-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .topology-options, .drop-zones {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .computer-characters {
+                display: none;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animasi -->
+    <div class="floating-shapes">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        <div class="floating-shape shape-4"></div>
+    </div>
+    
+    <!-- Karakter Komputer Animasi -->
+    <div class="computer-characters">
+        <div class="computer-character">
+            <div class="computer-screen">
+                <div class="screen-content">Hello! Let's Learn Networking!</div>
+            </div>
+            <div class="computer-base"></div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-network-wired"></i> Jaringan Komputer Fun</h1>
+            <p>Belajar jaringan komputer dengan cara yang menyenangkan! Materi lengkap, kuis interaktif, tugas seru, dan game edukatif menanti Anda.</p>
+            
+            <div class="header-icons">
+                <div class="header-icon" style="color: var(--fun-green); animation-delay: 0s;"><i class="fas fa-laptop-code"></i></div>
+                <div class="header-icon" style="color: var(--fun-yellow); animation-delay: 0.5s;"><i class="fas fa-wifi"></i></div>
+                <div class="header-icon" style="color: var(--fun-orange); animation-delay: 1s;"><i class="fas fa-server"></i></div>
+                <div class="header-icon" style="color: var(--fun-pink); animation-delay: 1.5s;"><i class="fas fa-cloud"></i></div>
+            </div>
+        </header>
+        
+        <div class="nav-tabs">
+            <div class="tab active" data-target="materi">
+                <i class="fas fa-book-open tab-icon"></i> Materi Fun
+            </div>
+            <div class="tab" data-target="kuis">
+                <i class="fas fa-question-circle tab-icon"></i> Kuis Interaktif
+            </div>
+            <div class="tab" data-target="tugas">
+                <i class="fas fa-tasks tab-icon"></i> Tugas Seru
+            </div>
+            <div class="tab" data-target="game">
+                <i class="fas fa-gamepad tab-icon"></i> Game Edukasi
+            </div>
+        </div>
+        
+        <!-- Materi Section -->
+        <section id="materi" class="content-section active">
+            <h2><i class="fas fa-book-open"></i> Materi Jaringan Komputer Fun</h2>
+            <p>Jaringan komputer adalah dua atau lebih perangkat komputer yang saling terhubung untuk berbagi sumber daya dan berkomunikasi. Yuk belajar dengan cara yang menyenangkan!</p>
+            
+            <h3>1. Konsep Dasar Jaringan</h3>
+            <p>Bayangkan jaringan komputer seperti sekelompok teman yang saling terhubung untuk bertukar mainan (data) dan bermain bersama (berkomunikasi). Jaringan dibangun dengan kombinasi perangkat keras dan perangkat lunak.</p>
+            
+            <h3>2. Jenis-jenis Jaringan</h3>
+            <div class="materi-grid">
+                <div class="materi-card">
+                    <i class="fas fa-home"></i>
+                    <h4>LAN (Local Area Network)</h4>
+                    <p>Seperti bermain di halaman rumah sendiri! Jaringan yang mencakup area terbatas seperti rumah, kantor, atau sekolah. Biasanya menggunakan teknologi Ethernet atau Wi-Fi.</p>
+                </div>
+                <div class="materi-card">
+                    <i class="fas fa-city"></i>
+                    <h4>MAN (Metropolitan Area Network)</h4>
+                    <p>Seperti bermain di seluruh kompleks perumahan! Jaringan yang mencakup area kota atau metropolitan. Menghubungkan beberapa LAN dalam satu wilayah geografis yang luas.</p>
+                </div>
+                <div class="materi-card">
+                    <i class="fas fa-globe"></i>
+                    <h4>WAN (Wide Area Network)</h4>
+                    <p>Seperti bermain dengan teman-teman di seluruh dunia! Jaringan yang mencakup area geografis yang sangat luas, seperti negara atau benua. Internet adalah contoh WAN terbesar.</p>
+                </div>
+            </div>
+            
+            <h3>3. Topologi Jaringan</h3>
+            <p>Topologi jaringan adalah cara perangkat diatur dan terhubung dalam jaringan. Seperti mengatur formasi bermain!</p>
+            <div class="materi-grid">
+                <div class="materi-card">
+                    <i class="fas fa-minus"></i>
+                    <h4>Topologi Bus</h4>
+                    <p>Seperti antrian di kantin! Semua perangkat terhubung ke satu kabel utama (backbone). Sederhana tetapi jika kabel utama rusak, seluruh jaringan terganggu.</p>
+                </div>
+                <div class="materi-card">
+                    <i class="fas fa-star"></i>
+                    <h4>Topologi Star</h4>
+                    <p>Seperti bermain dengan seorang ketua tim! Semua perangkat terhubung ke perangkat pusat (hub atau switch). Jika satu kabel rusak, hanya perangkat tersebut yang terpengaruh.</p>
+                </div>
+                <div class="materi-card">
+                    <i class="fas fa-ring"></i>
+                    <h4>Topologi Ring</h4>
+                    <p>Seperti bermain mengoper bola dalam lingkaran! Perangkat terhubung dalam lingkaran, setiap perangkat terhubung ke dua perangkat lainnya. Data bergerak dalam satu arah.</p>
+                </div>
+            </div>
+            
+            <h3>4. Perangkat Jaringan Lucu</h3>
+            <p>Berbagai perangkat diperlukan untuk membangun jaringan, seperti teman-teman dengan peran berbeda dalam permainan!</p>
+            <div class="materi-grid">
+                <div class="materi-card">
+                    <i class="fas fa-route"></i>
+                    <h4>Router</h4>
+                    <p>Seperti polisi lalu lintas! Menghubungkan jaringan yang berbeda dan mengarahkan lalu lintas data ke tujuan yang benar.</p>
+                </div>
+                <div class="materi-card">
+                    <i class="fas fa-exchange-alt"></i>
+                    <h4>Switch</h4>
+                    <p>Seperti konduktor kereta! Menghubungkan perangkat dalam jaringan LAN dan mengelola lalu lintas data dengan cerdas.</p>
+                </div>
+                <div class="materi-card">
+                    <i class="fas fa-broadcast-tower"></i>
+                    <h4>Access Point</h4>
+                    <p>Seperti penyiar radio! Memungkinkan perangkat nirkabel terhubung ke jaringan kabel. Wi-Fi kita bekerja berkat ini!</p>
+                </div>
+            </div>
+            
+            <h3>5. Protokol Jaringan</h3>
+            <p>Protokol adalah aturan yang mengatur komunikasi antara perangkat dalam jaringan. Seperti bahasa rahasia antar teman!</p>
+            <div class="materi-grid">
+                <div class="materi-card">
+                    <i class="fas fa-exchange-alt"></i>
+                    <h4>TCP/IP</h4>
+                    <p>Protokol utama internet, terdiri dari Transmission Control Protocol (TCP) dan Internet Protocol (IP). Seperti bahasa universal di internet!</p>
+                </div>
+                <div class="materi-card">
+                    <i class="fas fa-wifi"></i>
+                    <h4>HTTP/HTTPS</h4>
+                    <p>Protokol untuk transfer halaman web. HTTPS adalah versi aman yang mengenkripsi data. Seperti mengirim surat dengan amplop rahasia!</p>
+                </div>
+                <div class="materi-card">
+                    <i class="fas fa-envelope"></i>
+                    <h4>SMTP/POP3/IMAP</h4>
+                    <p>Protokol untuk pengiriman dan penerimaan email. Seperti kantor pos digital untuk surat elektronik!</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Kuis Section -->
+        <section id="kuis" class="content-section">
+            <h2><i class="fas fa-question-circle"></i> Kuis Interaktif Jaringan Komputer</h2>
+            <p>Uji pemahaman Anda tentang jaringan komputer dengan kuis seru berikut. Pilih jawaban yang benar untuk setiap pertanyaan dan lihat skor Anda!</p>
+            
+            <form id="quiz-form">
+                <div class="question">
+                    <span class="question-number">1</span>
+                    <p>Apa kepanjangan dari LAN dalam jaringan komputer?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="a"> Local Access Network</label>
+                        <label><input type="radio" name="q1" value="b"> Local Area Network</label>
+                        <label><input type="radio" name="q1" value="c"> Large Area Network</label>
+                        <label><input type="radio" name="q1" value="d"> Logical Access Network</label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <span class="question-number">2</span>
+                    <p>Perangkat jaringan yang berfungsi seperti polisi lalu lintas untuk mengarahkan data ke jaringan yang berbeda adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="a"> Hub</label>
+                        <label><input type="radio" name="q2" value="b"> Switch</label>
+                        <label><input type="radio" name="q2" value="c"> Router</label>
+                        <label><input type="radio" name="q2" value="d"> Modem</label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <span class="question-number">3</span>
+                    <p>Topologi jaringan dimana semua perangkat terhubung ke perangkat pusat seperti bentuk bintang disebut...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q3" value="a"> Topologi Bus</label>
+                        <label><input type="radio" name="q3" value="b"> Topologi Ring</label>
+                        <label><input type="radio" name="q3" value="c"> Topologi Star</label>
+                        <label><input type="radio" name="q3" value="d"> Topologi Mesh</label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <span class="question-number">4</span>
+                    <p>Protokol yang digunakan untuk mengirimkan email seperti kantor pos digital adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q4" value="a"> HTTP</label>
+                        <label><input type="radio" name="q4" value="b"> FTP</label>
+                        <label><input type="radio" name="q4" value="c"> SMTP</label>
+                        <label><input type="radio" name="q4" value="d"> TCP</label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <span class="question-number">5</span>
+                    <p>Manakah dari berikut ini yang BUKAN merupakan jenis kabel jaringan?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q5" value="a"> UTP (Untwisted Pair)</label>
+                        <label><input type="radio" name="q5" value="b"> STP (Shielded Twisted Pair)</label>
+                        <label><input type="radio" name="q5" value="c"> Fiber Optic</label>
+                        <label><input type="radio" name="q5" value="d"> HDMI (High-Definition Multimedia Interface)</label>
+                    </div>
+                </div>
+                
+                <button type="button" id="submit-quiz" class="btn">Kirim Jawaban <i class="fas fa-paper-plane"></i></button>
+            </form>
+            
+            <div id="quiz-result" class="result"></div>
+            
+            <div class="progress-bar">
+                <div class="progress" id="quiz-progress"></div>
+            </div>
+        </section>
+        
+        <!-- Tugas Section -->
+        <section id="tugas" class="content-section">
+            <h2><i class="fas fa-tasks"></i> Tugas Seru Jaringan Komputer</h2>
+            <p>Kerjakan tugas berikut untuk memperdalam pemahaman Anda tentang jaringan komputer dengan cara yang menyenangkan!</p>
+            
+            <div class="task-item">
+                <h4><i class="fas fa-pen"></i> <span class="task-number">1</span> Analisis Jaringan Rumah</h4>
+                <p>Jelajahi jaringan di rumah Anda! Identifikasi jenis jaringan, perangkat jaringan yang digunakan (modem, router, dll), dan buat diagram sederhana jaringan rumah Anda. Tuliskan hasil analisis dalam 200-300 kata dengan gaya yang menyenangkan.</p>
+            </div>
+            
+            <div class="task-item">
+                <h4><i class="fas fa-pen"></i> <span class="task-number">2</span> Perbandingan Topologi Jaringan</h4>
+                <p>Buat tabel perbandingan kreatif antara topologi Bus, Star, dan Ring. Bandingkan dari segi kelebihan, kekurangan, biaya implementasi, dan skenario penggunaan yang tepat untuk masing-masing topologi. Gunakan gambar atau ilustrasi sederhana!</p>
+            </div>
+            
+            <div class="task-item">
+                <h4><i class="fas fa-pen"></i> <span class="task-number">3</span> Protokol Jaringan dalam Kehidupan Sehari-hari</h4>
+                <p>Jelaskan perbedaan antara TCP dan UDP dengan analogi kehidupan sehari-hari (misalnya: TCP seperti mengirim paket dengan konfirmasi, UDP seperti berteriak di keramaian). Berikan contoh aplikasi atau layanan yang menggunakan masing-masing protokol tersebut dan jelaskan alasannya.</p>
+            </div>
+            
+            <div class="task-item">
+                <h4><i class="fas fa-pen"></i> <span class="task-number">4</span> Keamanan Jaringan Fun</h4>
+                <p>Identifikasi 5 ancaman keamanan jaringan yang umum (seperti virus, phishing, dll) dan jelaskan cara mencegah atau mengurangi risiko dari masing-masing ancaman tersebut dengan bahasa yang mudah dipahami. Buat poster mini tentang keamanan jaringan!</p>
+            </div>
+            
+            <div class="task-item">
+                <h4><i class="fas fa-pen"></i> <span class="task-number">5</span> Desain Jaringan Impian</h4>
+                <p>Rancang jaringan untuk sebuah "Sekolah Impian" dengan 5 laboratorium komputer yang masing-masing memiliki 10 komputer. Setiap lab harus dalam subnet yang berbeda tetapi dapat berkomunikasi. Buat diagram jaringan yang kreatif dan jelaskan konfigurasinya dengan bahasa yang menyenangkan!</p>
+            </div>
+            
+            <p style="margin-top: 20px; font-style: italic; background-color: var(--light-blue); padding: 15px; border-radius: 10px; border-left: 4px solid var(--fun-pink);">
+                <i class="fas fa-lightbulb" style="color: var(--fun-yellow); margin-right: 10px;"></i>
+                <strong>Tips:</strong> Tugas dapat dikumpulkan dalam format kreatif seperti PDF berwarna, presentasi dengan gambar lucu, atau bahkan video penjelasan singkat. Jangan lupa mencantumkan sumber referensi yang digunakan!
+            </p>
+        </section>
+        
+        <!-- Game Section -->
+        <section id="game" class="content-section">
+            <h2><i class="fas fa-gamepad"></i> Game Edukasi: Pasangkan Topologi Jaringan</h2>
+            <p>Seret dan lepas gambar topologi ke deskripsi yang sesuai. Uji pengetahuan Anda tentang berbagai topologi jaringan dengan game yang menyenangkan!</p>
+            
+            <div class="game-container">
+                <div class="topology-options" id="drag-items">
+                    <div class="topology-option" draggable="true" data-type="star">
+                        <i class="fas fa-star"></i>
+                        <h4>Topologi Star</h4>
+                        <p>Semua terhubung ke pusat</p>
+                    </div>
+                    <div class="topology-option" draggable="true" data-type="bus">
+                        <i class="fas fa-minus"></i>
+                        <h4>Topologi Bus</h4>
+                        <p>Satu kabel utama</p>
+                    </div>
+                    <div class="topology-option" draggable="true" data-type="ring">
+                        <i class="fas fa-ring"></i>
+                        <h4>Topologi Ring</h4>
+                        <p>Lingkaran tertutup</p>
+                    </div>
+                    <div class="topology-option" draggable="true" data-type="mesh">
+                        <i class="fas fa-project-diagram"></i>
+                        <h4>Topologi Mesh</h4>
+                        <p>Semua terhubung ke semua</p>
+                    </div>
+                </div>
+                
+                <div class="drop-zones">
+                    <div class="drop-zone" data-type="star">
+                        <p><strong>Semua perangkat terhubung ke perangkat pusat (hub/switch)</strong></p>
+                        <p>Jika satu kabel rusak, hanya perangkat tersebut yang terpengaruh</p>
+                        <p style="margin-top: 10px; font-size: 0.9em; color: var(--accent-blue);"><i class="fas fa-info-circle"></i> Seperti bentuk bintang!</p>
+                    </div>
+                    <div class="drop-zone" data-type="bus">
+                        <p><strong>Semua perangkat terhubung ke satu kabel utama (backbone)</strong></p>
+                        <p>Jika kabel utama rusak, seluruh jaringan terganggu</p>
+                        <p style="margin-top: 10px; font-size: 0.9em; color: var(--accent-blue);"><i class="fas fa-info-circle"></i> Seperti antrian bus!</p>
+                    </div>
+                    <div class="drop-zone" data-type="ring">
+                        <p><strong>Perangkat terhubung dalam lingkaran tertutup</strong></p>
+                        <p>Data bergerak dalam satu arah dari satu perangkat ke perangkat berikutnya</p>
+                        <p style="margin-top: 10px; font-size: 0.9em; color: var(--accent-blue);"><i class="fas fa-info-circle"></i> Seperti cincin!</p>
+                    </div>
+                    <div class="drop-zone" data-type="mesh">
+                        <p><strong>Setiap perangkat terhubung ke semua perangkat lainnya</strong></p>
+                        <p>Memberikan redundansi dan keandalan tinggi</p>
+                        <p style="margin-top: 10px; font-size: 0.9em; color: var(--accent-blue);"><i class="fas fa-info-circle"></i> Seperti jaring laba-laba!</p>
+                    </div>
+                </div>
+                
+                <div id="game-feedback" class="game-feedback"></div>
+                
+                <div class="score-display">
+                    Skor: <span id="score">0</span>/4
+                </div>
+                
+                <div class="progress-bar" style="width: 300px; margin-top: 10px;">
+                    <div class="progress" id="game-progress"></div>
+                </div>
+                
+                <button id="reset-game" class="btn" style="margin-top: 25px;"><i class="fas fa-redo"></i> Ulangi Game</button>
+            </div>
+        </section>
+        
+        <footer>
+            <p><strong>Materi Jaringan Komputer Fun</strong> &copy; 2023 - Dibuat dengan <i class="fas fa-heart" style="color: var(--fun-pink);"></i> untuk tujuan pendidikan yang menyenangkan</p>
+            <p>Semua materi dapat digunakan untuk pembelajaran dengan mencantumkan sumber. Selamat belajar!</p>
+            
+            <div class="footer-icons">
+                <i class="fab fa-html5" title="HTML5"></i>
+                <i class="fab fa-css3-alt" title="CSS3"></i>
+                <i class="fab fa-js-square" title="JavaScript"></i>
+                <i class="fas fa-network-wired" title="Jaringan Komputer"></i>
+                <i class="fas fa-graduation-cap" title="Edukasi"></i>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Tab Navigation
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs and sections
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                tab.classList.add('active');
+                
+                // Show corresponding section with animation
+                const targetId = tab.getAttribute('data-target');
+                const targetSection = document.getElementById(targetId);
+                targetSection.classList.add('active');
+                
+                // Animate the section appearance
+                targetSection.style.opacity = '0';
+                targetSection.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    targetSection.style.transition = 'transform 0.5s ease, opacity 0.5s ease';
+                    targetSection.style.opacity = '1';
+                    targetSection.style.transform = 'translateY(0)';
+                }, 10);
+            });
+        });
+        
+        // Quiz Functionality
+        document.getElementById('submit-quiz').addEventListener('click', function() {
+            const answers = {
+                q1: 'b',
+                q2: 'c',
+                q3: 'c',
+                q4: 'c',
+                q5: 'd'
+            };
+            
+            let score = 0;
+            let resultHTML = '';
+            
+            // Check each question
+            for (let i = 1; i <= 5; i++) {
+                const questionName = `q${i}`;
+                const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+                
+                if (selectedOption) {
+                    if (selectedOption.value === answers[questionName]) {
+                        score++;
+                        // Add visual feedback for correct answer
+                        selectedOption.parentElement.style.backgroundColor = '#e7f7ef';
+                        selectedOption.parentElement.style.borderColor = '#2d8f5e';
+                    } else {
+                        // Add visual feedback for incorrect answer
+                        selectedOption.parentElement.style.backgroundColor = '#fdeaea';
+                        selectedOption.parentElement.style.borderColor = '#d9534f';
+                    }
+                }
+            }
+            
+            // Update progress bar
+            const progressPercentage = (score / 5) * 100;
+            document.getElementById('quiz-progress').style.width = `${progressPercentage}%`;
+            
+            // Display result
+            const resultDiv = document.getElementById('quiz-result');
+            resultDiv.style.display = 'block';
+            
+            if (score === 5) {
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = `
+                    <h3><i class="fas fa-trophy"></i> Excellent! Perfect Score!</h3>
+                    <p>Anda menjawab semua <strong>${score} dari 5</strong> pertanyaan dengan benar! <i class="fas fa-star" style="color: var(--fun-yellow);"></i></p>
+                    <p>Anda benar-benar menguasai materi jaringan komputer! Pertahankan!</p>
+                    <div style="margin-top: 15px; font-size: 1.5rem;">
+                        <i class="fas fa-certificate" style="color: var(--fun-yellow);"></i>
+                        <i class="fas fa-certificate" style="color: var(--fun-green);"></i>
+                        <i class="fas fa-certificate" style="color: var(--fun-orange);"></i>
+                    </div>
+                `;
+            } else if (score >= 3) {
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = `
+                    <h3><i class="fas fa-thumbs-up"></i> Good Job!</h3>
+                    <p>Anda menjawab <strong>${score} dari 5</strong> pertanyaan dengan benar. <i class="fas fa-check-circle" style="color: var(--fun-green);"></i></p>
+                    <p>Pemahaman Anda tentang jaringan komputer sudah cukup baik. Tingkatkan lagi!</p>
+                `;
+            } else {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `
+                    <h3><i class="fas fa-book"></i> Perlu Belajar Lagi</h3>
+                    <p>Anda menjawab <strong>${score} dari 5</strong> pertanyaan dengan benar. <i class="fas fa-book-open" style="color: var(--accent-blue);"></i></p>
+                    <p>Pelajari kembali materi jaringan komputer dan coba lagi. Anda pasti bisa!</p>
+                `;
+            }
+            
+            // Scroll to result
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+            
+            // Add celebration effect for perfect score
+            if (score === 5) {
+                celebrate();
+            }
+        });
+        
+        // Game Functionality
+        let score = 0;
+        const totalPairs = 4;
+        let draggedItem = null;
+        
+        // Setup draggable items
+        document.querySelectorAll('.topology-option').forEach(item => {
+            item.addEventListener('dragstart', function(e) {
+                draggedItem = this;
+                setTimeout(() => {
+                    this.style.opacity = '0.4';
+                }, 0);
+                
+                // Set drag image
+                e.dataTransfer.setData('text/plain', this.getAttribute('data-type'));
+            });
+            
+            item.addEventListener('dragend', function() {
+                setTimeout(() => {
+                    this.style.opacity = '1';
+                    draggedItem = null;
+                }, 0);
+            });
+        });
+        
+        // Setup drop zones
+        document.querySelectorAll('.drop-zone').forEach(zone => {
+            zone.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('hover');
+            });
+            
+            zone.addEventListener('dragleave', function() {
+                this.classList.remove('hover');
+            });
+            
+            zone.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('hover');
+                
+                // Check if the zone is already filled
+                if (this.querySelector('.topology-option')) {
+                    showFeedback('Zona ini sudah terisi! Coba zona lain.', 'error');
+                    return;
+                }
+                
+                // Get the dragged item type
+                const itemType = e.dataTransfer.getData('text/plain');
+                const zoneType = this.getAttribute('data-type');
+                
+                // Find the dragged item in the DOM
+                const draggedElement = document.querySelector(`.topology-option[data-type="${itemType}"]`);
+                
+                // Clone the dragged item and append to drop zone
+                const clonedItem = draggedElement.cloneNode(true);
+                clonedItem.style.opacity = '1';
+                clonedItem.style.cursor = 'default';
+                clonedItem.draggable = false;
+                clonedItem.style.transform = 'scale(0.9)';
+                this.appendChild(clonedItem);
+                
+                // Hide the original dragged item
+                draggedElement.style.visibility = 'hidden';
+                
+                // Check if the answer is correct
+                if (itemType === zoneType) {
+                    this.classList.add('correct');
+                    score++;
+                    showFeedback(`Benar! <strong>${getTopologyName(itemType)}</strong> cocok dengan deskripsi. <i class="fas fa-check-circle"></i>`, 'success');
+                    
+                    // Add celebration for correct answer
+                    if (score < totalPairs) {
+                        playCorrectSound();
+                    }
+                } else {
+                    this.classList.add('incorrect');
+                    showFeedback(`Salah. <strong>${getTopologyName(itemType)}</strong> tidak cocok dengan deskripsi ini. <i class="fas fa-times-circle"></i>`, 'error');
+                }
+                
+                // Update score and progress
+                document.getElementById('score').textContent = score;
+                const progressPercentage = (score / totalPairs) * 100;
+                document.getElementById('game-progress').style.width = `${progressPercentage}%`;
+                
+                // Check if game is complete
+                if (score === totalPairs) {
+                    setTimeout(() => {
+                        showFeedback(`<h3><i class="fas fa-trophy"></i> Selamat!</h3> Anda telah menyelesaikan game dengan skor sempurna: <strong>${score}/${totalPairs}</strong> <br> Anda benar-benar memahami topologi jaringan!`, 'success');
+                        celebrate();
+                    }, 500);
+                }
+            });
+        });
+        
+        // Reset game
+        document.getElementById('reset-game').addEventListener('click', function() {
+            // Reset score
+            score = 0;
+            document.getElementById('score').textContent = score;
+            document.getElementById('game-progress').style.width = '0%';
+            
+            // Clear all drop zones
+            document.querySelectorAll('.drop-zone').forEach(zone => {
+                zone.classList.remove('correct', 'incorrect', 'hover');
+                const child = zone.querySelector('.topology-option');
+                if (child) {
+                    zone.removeChild(child);
+                }
+            });
+            
+            // Show all drag items again
+            document.querySelectorAll('.topology-option').forEach(item => {
+                item.style.visibility = 'visible';
+                item.style.opacity = '1';
+            });
+            
+            // Hide feedback
+            document.getElementById('game-feedback').style.display = 'none';
+        });
+        
+        // Helper functions for game
+        function showFeedback(message, type) {
+            const feedbackDiv = document.getElementById('game-feedback');
+            feedbackDiv.innerHTML = message;
+            feedbackDiv.className = 'game-feedback';
+            
+            if (type === 'success') {
+                feedbackDiv.style.backgroundColor = '#e7f7ef';
+                feedbackDiv.style.color = '#2d8f5e';
+                feedbackDiv.style.borderLeft = '6px solid var(--fun-green)';
+            } else {
+                feedbackDiv.style.backgroundColor = '#fdeaea';
+                feedbackDiv.style.color = '#d9534f';
+                feedbackDiv.style.borderLeft = '6px solid var(--fun-orange)';
+            }
+            
+            feedbackDiv.style.display = 'block';
+            feedbackDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        
+        function getTopologyName(type) {
+            const names = {
+                'star': 'Topologi Star',
+                'bus': 'Topologi Bus',
+                'ring': 'Topologi Ring',
+                'mesh': 'Topologi Mesh'
+            };
+            return names[type] || type;
+        }
+        
+        // Celebration function for perfect scores
+        function celebrate() {
+            // Create celebration elements
+            for (let i = 0; i < 20; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'floating-shape';
+                confetti.style.width = `${Math.random() * 20 + 10}px`;
+                confetti.style.height = confetti.style.width;
+                confetti.style.backgroundColor = [
+                    'var(--fun-green)', 
+                    'var(--fun-yellow)', 
+                    'var(--fun-orange)', 
+                    'var(--fun-pink)'
+                ][Math.floor(Math.random() * 4)];
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '10px';
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.top = `${Math.random() * 100}%`;
+                confetti.style.animation = `float ${Math.random() * 3 + 2}s infinite ease-in-out`;
+                
+                document.querySelector('.floating-shapes').appendChild(confetti);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    if (confetti.parentNode) {
+                        confetti.parentNode.removeChild(confetti);
+                    }
+                }, 3000);
+            }
+            
+            // Change computer character screen message
+            const screenContent = document.querySelector('.screen-content');
+            if (screenContent) {
+                const originalText = screenContent.textContent;
+                screenContent.textContent = "Congratulations!";
+                screenContent.style.color = "var(--fun-green)";
+                screenContent.style.fontSize = "12px";
+                
+                setTimeout(() => {
+                    screenContent.textContent = originalText;
+                    screenContent.style.color = "white";
+                    screenContent.style.fontSize = "10px";
+                }, 3000);
+            }
+        }
+        
+        // Simulated sound effect for correct answer
+        function playCorrectSound() {
+            // In a real implementation, you would play an actual sound
+            // For this example, we'll just create a visual effect
+            const computerChar = document.querySelector('.computer-character');
+            if (computerChar) {
+                computerChar.style.animation = 'none';
+                setTimeout(() => {
+                    computerChar.style.animation = 'bounce 3s infinite ease-in-out';
+                }, 10);
+            }
+        }
+        
+        // Initialize progress bars
+        document.getElementById('quiz-progress').style.width = '0%';
+        document.getElementById('game-progress').style.width = '0%';
+        
+        // Add click effects to buttons
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                // Ripple effect
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(255, 255, 255, 0.7);
+                    transform: scale(0);
+                    animation: ripple-animation 0.6s linear;
+                    width: ${size}px;
+                    height: ${size}px;
+                    top: ${y}px;
+                    left: ${x}px;
+                `;
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+        
+        // Add CSS for ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple-animation {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
